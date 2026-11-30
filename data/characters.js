@@ -209,6 +209,19 @@ window.CHARACTERS = [
       { who: "yena-hongmae", rel: "형", dir: "<>", color: "주황", main: true }
     ]
   },
+  {
+    id: "yena-bottle",
+    name: "(이름 미정)",
+    owner: "예나",
+    guild: "초원",
+    image: "",
+    summary: "",
+    info: { "성별": "남성", "나이": "25", "키": "178cm", "능력": "병 안에 가두기", "능력 부연설명": "사람도 병에 가둘 수 있음. 갇힌 쪽은 스스로 나올 수 없지만 4시간 뒤에 알아서 열림. 본인은 그 전에도 자유롭게 열 수 있음.", "등급": "A" },
+    desc: `- 거짓말을 잘 한다.
+- 구라킹.`,
+    sheet: "",
+    relations: []
+  },
 
   // ── 시은 ──
   {
@@ -569,6 +582,21 @@ A등급 헌터: 길거리 까마귀 소환 및 완전 조종(명령어 입력, �
       { who: "eun", rel: "남매", dir: "<>", color: "초록", main: true },
       { who: "harin-mun", rel: "혐오", dir: "<", color: "검정" }
     ]
+  },
+  {
+    id: "sihyeon-uro",
+    name: "우로",
+    owner: "시현",
+    guild: "초원",
+    image: "images/characters/8080.webp",
+    summary: "",
+    info: { "성별": "남성", "능력": "보기만 하면 길이·부피·질량 등을 알 수 있음", "능력 부연설명": "눈 모양은 패시브인데 다른 모양으로도 변함.", "등급": "B" },
+    desc: `- 예술가 캐릭터.
+- 조형물을 보면 흥분하는 타입.
+- 히히 전 세계인의 몸무게를 알 수 있는 남자.
+- 컬러링 지금 보니까 조커 닮았다.`,
+    sheet: "",
+    relations: []
   },
 
   // ── 연우 ──
