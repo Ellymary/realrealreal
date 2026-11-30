@@ -1098,4 +1098,12 @@ window.GALLERY = [
     characters: ["yena-hongmae","yena-maehwa"],
     tags: ["프로필"],
   },
+  {
+    file: "images/gallery/KakaoTalk_20261110_193711778.png",
+    title: "KakaoTalk_20261110_193711778",
+    artist: "시현",
+    date: "2026-12-01",
+    characters: ["sihyeon-lanhwa","harin-dobu","harin-mun"],
+    tags: [],
+  },
 ];
