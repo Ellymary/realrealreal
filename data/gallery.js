@@ -1106,4 +1106,12 @@ window.GALLERY = [
     characters: ["sihyeon-lanhwa","harin-dobu","harin-mun"],
     tags: [],
   },
+  {
+    video: "https://drive.google.com/file/d/1S1tIHO8B7FjpxqAUkzQ8NqvcT4bgVeSw/view?usp=sharing",
+    title: "츄츄츄",
+    artist: "예나",
+    date: "2026-12-01",
+    characters: ["yena-kail","sieun-ruti","yeonwoo-rozelin","harin-yangyu"],
+    tags: [],
+  },
 ];
