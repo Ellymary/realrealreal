@@ -1160,4 +1160,21 @@ window.COMICS = [
     tags: ["카피페"],
     series: true,
   },
+  {
+    id: "ouciv9ik",
+    title: "ohohohoh",
+    artist: "시현",
+    date: "2026-12-01",
+    cover: "images/comics/ouciv9ik/KakaoTalk_20261122_220831244_01.jpg",
+    pages: [
+      "images/comics/ouciv9ik/KakaoTalk_20261122_220831244_01.jpg",
+      "images/comics/ouciv9ik/KakaoTalk_20261122_220831244_02.jpg",
+      "images/comics/ouciv9ik/KakaoTalk_20261122_220831244_03.jpg",
+      "images/comics/ouciv9ik/KakaoTalk_20261122_220831244_04.jpg",
+      "images/comics/ouciv9ik/KakaoTalk_20261122_220831244.jpg",
+    ],
+    characters: [],
+    tags: ["엑스트라","가족"],
+    series: true,
+  },
 ];
