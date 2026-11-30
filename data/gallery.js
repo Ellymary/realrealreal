@@ -1090,4 +1090,12 @@ window.GALLERY = [
     characters: ["yena-jiruciel","yena-jiien","andrei","sieun-f","sieun-macao","hoyeon","sihyeon-lanhwa","sihyeon-lulu","sihyeon-dong","rimina","yeonwoo-gongyuan","yeonwoo-ethan","harin-mun","harin-yangyu"],
     tags: [],
   },
+  {
+    file: "images/gallery/KakaoTalk_20261111_230145412.png",
+    title: "KakaoTalk_20261111_230145412",
+    artist: "예나",
+    date: "2026-12-01",
+    characters: ["yena-hongmae","yena-maehwa"],
+    tags: ["프로필"],
+  },
 ];
