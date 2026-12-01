@@ -1154,4 +1154,12 @@ window.GALLERY = [
     characters: ["sihyeon-uro"],
     tags: ["프로필"],
   },
+  {
+    file: "images/gallery/3404_20261107155042.webp",
+    title: "3404_20261107155042",
+    artist: "예나",
+    date: "2026-12-01",
+    characters: ["yena-kail"],
+    tags: [],
+  },
 ];
