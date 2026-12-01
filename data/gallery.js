@@ -1162,4 +1162,12 @@ window.GALLERY = [
     characters: ["yena-kail"],
     tags: [],
   },
+  {
+    file: "images/gallery/31_20261107010547.webp",
+    title: "31_20261107010547",
+    artist: "연우",
+    date: "2026-12-01",
+    characters: ["sieun-vanilla","yeonwoo-muk"],
+    tags: [],
+  },
 ];
