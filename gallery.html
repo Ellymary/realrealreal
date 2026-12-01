@@ -36,7 +36,8 @@
     <div><button type="button" class="chip side-toggle" id="side-toggle">🏷 태그 목록 펼치기 ▾</button>
     <aside class="side" id="side"></aside></div>
     <section>
-      <div class="count-row"><div class="count" id="count"></div><button type="button" class="chip" id="num-toggle"></button></div>
+      <div class="count-row"><div class="count" id="count"></div><span><button type="button" class="chip" id="page-toggle"></button> <button type="button" class="chip" id="num-toggle"></button></span></div>
+      <div class="muted small" id="page-note" style="margin:2px 0" hidden>장 수로 세기 (다른 캐릭터가 껴잇는 경우도 잇어서 불확실)</div>
       <div class="muted small" id="count2" style="margin:2px 0 8px"></div>
       <div class="grid" id="grid"></div>
       <nav class="pager" id="pager" aria-label="페이지"></nav>
@@ -143,7 +144,7 @@
     const pgN = (a) => a.reduce((s, it) => s + Math.max(1, (it.pages || []).length), 0);
     const nPic = shown.filter((it) => it.kind === "image" && !App.videoOf(it)).length;
     const nSer = pgN(shown.filter((it) => it.kind === "comic" && it.series)), nCom = pgN(shown.filter((it) => it.kind === "comic" && !it.series));
-    $("count").textContent = shown.length + "개 (그림 " + sn.image + " · 영상 " + sn.video + " · 만화 " + sn.comic + ") · 장 수 포함 총 " + (nPic + sn.video + nSer + nCom) + "장";
+    $("count").textContent = shown.length + "개 (그림 " + sn.image + " · 영상 " + sn.video + " · 만화 " + sn.comic + ")" + (App.store.get("gallery-pagecount") === "1" ? " · 장 수 포함 총 " + (nPic + sn.video + nSer + nCom) + "장" : "");
     // 시리즈 / 만화 개수 + 장(페이지) 수
     const ser = shown.filter((it) => it.kind === "comic" && it.series), com = shown.filter((it) => it.kind === "comic" && !it.series);
     const pg = (a) => a.reduce((s, it) => s + (it.pages || []).length, 0);
@@ -276,6 +277,19 @@
     paintNums();
   });
   paintNums();
+
+  // 태그 숫자를 장 수로 세기 ON/OFF (기본 OFF, 고른 상태는 기억해요)
+  function paintPages() {
+    const on = App.store.get("gallery-pagecount") === "1";
+    $("page-toggle").textContent = "장 수로 세기 " + (on ? "ON" : "OFF");
+    $("page-note").hidden = !on;
+  }
+  $("page-toggle").addEventListener("click", () => {
+    App.store.set("gallery-pagecount", App.store.get("gallery-pagecount") === "1" ? "0" : "1");
+    paintPages();
+    render();
+  });
+  paintPages();
 
   $("q").value = q;
   render();

@@ -83,10 +83,11 @@
 
   function tagCounts(items) {
     const map = new Map();
+    const byPages = store.get("gallery-pagecount") === "1";
     items.forEach((it) =>
       tagsOf(it).forEach((g) => {
         const e = map.get(g.text) || { type: g.type, text: g.text, show: g.show, cid: g.cid, n: 0 };
-        e.n += it.kind === "comic" ? Math.max(1, (it.pages || []).length) : 1;   // 만화·시리즈는 장 수만큼
+        e.n += byPages && it.kind === "comic" ? Math.max(1, (it.pages || []).length) : 1;   // "장 수로 세기" 켜면 만화·시리즈는 장 수만큼
         map.set(g.text, e);
       })
     );
