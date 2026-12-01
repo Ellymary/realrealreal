@@ -1177,4 +1177,19 @@ window.COMICS = [
     tags: ["엑스트라","가족"],
     series: true,
   },
+  {
+    id: "EXTRARARA",
+    title: "엑스트라",
+    artist: "예나",
+    date: "2026-12-01",
+    cover: "images/comics/EXTRARARA/KakaoTalk_20261122_022929759_01.png",
+    pages: [
+      "images/comics/EXTRARARA/KakaoTalk_20261122_022929759_01.png",
+      "images/comics/EXTRARARA/KakaoTalk_20261122_022929759_02.png",
+      "images/comics/EXTRARARA/KakaoTalk_20261122_022929759.png",
+    ],
+    characters: [],
+    tags: ["엑스트라"],
+    series: true,
+  },
 ];
