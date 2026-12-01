@@ -1122,4 +1122,12 @@ window.GALLERY = [
     characters: ["sihyeon-lanhwa","harin-dobu"],
     tags: [],
   },
+  {
+    file: "images/gallery/23_20261130014258.webp",
+    title: "23_20261130014258",
+    artist: "시현",
+    date: "2026-12-01",
+    characters: ["sieun-vanilla","yeonwoo-muk"],
+    tags: [],
+  },
 ];
