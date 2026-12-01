@@ -1130,4 +1130,12 @@ window.GALLERY = [
     characters: ["sieun-vanilla","yeonwoo-muk"],
     tags: [],
   },
+  {
+    file: "images/gallery/1795971651250.webp",
+    title: "1795971651250",
+    artist: "예나",
+    date: "2026-12-01",
+    characters: ["yena-bottle"],
+    tags: [],
+  },
 ];
