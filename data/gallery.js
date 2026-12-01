@@ -1138,4 +1138,12 @@ window.GALLERY = [
     characters: ["yena-bottle"],
     tags: [],
   },
+  {
+    file: "images/gallery/1795966423909.webp",
+    title: "1795966423909",
+    artist: "시현",
+    date: "2026-12-01",
+    characters: ["sieun-chari","sihyeon-uro"],
+    tags: [],
+  },
 ];
