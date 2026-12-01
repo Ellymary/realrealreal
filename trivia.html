@@ -582,7 +582,7 @@
   const HINT = { num: "숫자로 적어요", date: "예: 6월 25일", grade: "예: S, A, B …", mbti: "예: INTJ", exact: "한자로 적어요" };
   function showQ() {
     const q = Q[idx]; locked = false; selected = new Set();
-    const showPics = (cfg.diff <= 2 || (cfg.diff === 4 && /Swatch$/.test(q.type))) && q.type !== "imgName";
+    const showPics = cfg.diff <= 2 && q.type !== "imgName" && !COLOR_IDS.includes(q.type); // 색깔 문제는 프로필 사진에 답이 보이니까 사진 숨김
     let body = "";
     if (q.kind === "multi") {
       if (q.mode === "obj") {

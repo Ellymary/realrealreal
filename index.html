@@ -83,7 +83,7 @@
   const recent = App.galleryAll().slice(0, 8);
   $("recent").innerHTML = recent.length
     ? recent.map((it) => it.kind === "comic"
-        ? `<a class="thumb" href="comic.html?id=${encodeURIComponent(it.id)}" title="${esc(it.title || "")}">${App.img(it.thumb, it.title)}<span class="badge">만화</span></a>`
+        ? `<a class="thumb" href="comic.html?id=${encodeURIComponent(it.id)}" title="${esc(it.title || "")}">${App.img(it.thumb, it.title)}<span class="badge">${it.series ? "시리즈" : "만화"}</span></a>`
         : `<a class="thumb" href="gallery.html?img=${encodeURIComponent(it.file)}" title="${esc(it.title || "")}">${App.img(it.thumb || it.file, it.title)}</a>`).join("")
     : '<p class="empty">그림 올려줘</p>';
 </script>

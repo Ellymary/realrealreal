@@ -140,7 +140,10 @@
     $("active").innerHTML = terms.map((t) => '<button class="chip' + (t.length > 1 && t[0] === "-" ? " neg" : "") + '" data-rm="' + esc(t) + '">' + esc(t) + " ✕</button>").join("");
     const sn = { image: 0, video: 0, comic: 0 };
     shown.forEach((it) => sn[cat(it)]++);
-    $("count").textContent = shown.length + "개 (그림 " + sn.image + " · 영상 " + sn.video + " · 만화 " + sn.comic + ")";
+    const pgN = (a) => a.reduce((s, it) => s + Math.max(1, (it.pages || []).length), 0);
+    const nPic = shown.filter((it) => it.kind === "image" && !App.videoOf(it)).length;
+    const nSer = pgN(shown.filter((it) => it.kind === "comic" && it.series)), nCom = pgN(shown.filter((it) => it.kind === "comic" && !it.series));
+    $("count").textContent = shown.length + "개 (그림 " + sn.image + " · 영상 " + sn.video + " · 만화 " + sn.comic + ") · 장 수 포함 총 " + (nPic + sn.video + nSer + nCom) + "장";
     // 시리즈 / 만화 개수 + 장(페이지) 수
     const ser = shown.filter((it) => it.kind === "comic" && it.series), com = shown.filter((it) => it.kind === "comic" && !it.series);
     const pg = (a) => a.reduce((s, it) => s + (it.pages || []).length, 0);

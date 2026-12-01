@@ -86,7 +86,7 @@
     items.forEach((it) =>
       tagsOf(it).forEach((g) => {
         const e = map.get(g.text) || { type: g.type, text: g.text, show: g.show, cid: g.cid, n: 0 };
-        e.n++;
+        e.n += it.kind === "comic" ? Math.max(1, (it.pages || []).length) : 1;   // 만화·시리즈는 장 수만큼
         map.set(g.text, e);
       })
     );
