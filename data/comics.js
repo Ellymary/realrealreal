@@ -1192,4 +1192,19 @@ window.COMICS = [
     tags: ["엑스트라"],
     series: true,
   },
+  {
+    id: "JFJGFJF",
+    title: "란화",
+    artist: "시현",
+    date: "2026-12-01",
+    cover: "images/comics/JFJGFJF/1794152795853.webp",
+    pages: [
+      "images/comics/JFJGFJF/1794152795853.webp",
+      "images/comics/JFJGFJF/1794152795984.webp",
+      "images/comics/JFJGFJF/1794152796095.webp",
+    ],
+    characters: ["sihyeon-lanhwa"],
+    tags: [],
+    series: true,
+  },
 ];
