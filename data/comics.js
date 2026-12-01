@@ -1207,4 +1207,18 @@ window.COMICS = [
     tags: [],
     series: true,
   },
+  {
+    id: "chary2222",
+    title: "챠리",
+    artist: "시은",
+    date: "2026-12-01",
+    cover: "images/comics/chary2222/KakaoTalk_20261201_153242373.jpg",
+    pages: [
+      "images/comics/chary2222/KakaoTalk_20261201_153242373.jpg",
+      "images/comics/chary2222/KakaoTalk_20261201_153242373_01.jpg",
+    ],
+    characters: ["sieun-chari"],
+    tags: ["프로필"],
+    series: true,
+  },
 ];
