@@ -1114,4 +1114,12 @@ window.GALLERY = [
     characters: ["yena-kail","sieun-ruti","yeonwoo-rozelin","harin-yangyu"],
     tags: [],
   },
+  {
+    file: "images/gallery/128_20261108230141.webp",
+    title: "128_20261108230141",
+    artist: "시은",
+    date: "2026-12-01",
+    characters: ["sihyeon-lanhwa","harin-dobu"],
+    tags: [],
+  },
 ];
