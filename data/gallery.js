@@ -1146,4 +1146,12 @@ window.GALLERY = [
     characters: ["sieun-chari","sihyeon-uro"],
     tags: [],
   },
+  {
+    file: "images/gallery/22_20261127180645.webp",
+    title: "22_20261127180645",
+    artist: "시현",
+    date: "2026-12-01",
+    characters: ["sihyeon-uro"],
+    tags: ["프로필"],
+  },
 ];
