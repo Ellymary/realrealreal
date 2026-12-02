@@ -107,6 +107,8 @@
   const uniq = (a) => [...new Set(a)];
   const info = (c, k) => { const v = String(App.infoOf(c)[k] == null ? "" : App.infoOf(c)[k]).trim(); return /^(x|-|\?|없음)?$/i.test(v) ? "" : v; };
   const num = (s) => { const m = String(s).match(/\d+/); return m ? +m[0] : NaN; };
+  // 색이 여러 개("#A / #B")인 캐릭터도 포함: 색 하나하나를 모두 돌려줘요
+  const hexesOf = (c, k) => { const raw = info(c, k); if (!raw) return []; return raw.split("/").map((t) => { const p = App.parseColor(t.trim()); return p ? p.hex.toUpperCase() : ""; }).filter(Boolean); };
   const hexOf = (c, k) => { const raw = info(c, k); if (!raw || raw.includes("/")) return ""; const p = App.parseColor(raw); return p ? p.hex.toUpperCase() : ""; };
   const gname = (c) => App.guildOf(c).name;
   const nm = (c) => c.label || c.name;
@@ -128,7 +130,11 @@
   const MTOK = {}; CHARS.forEach((x) => { const t = tokOf(x); if (t.length > 1) uniq(t).forEach((k) => (MTOK[k] = (MTOK[k] || 0) + 1)); });
   const tokOk = (c, t) => !(FULLN.has(t) && t !== c.name) && MTOK[t] === 1;
   const charAcc = (c) => uniq([c.name, nm(c), lastTok(c.name)].concat(tokOf(c).length > 1 ? tokOf(c).filter((t) => tokOk(c, t)) : []).filter(Boolean));
-  const whoAcc = (c, pred) => uniq([c].concat(CHARS.filter(pred)).flatMap(charAcc));
+  // 트랜스(F) / 트랜스(M)은 같은 사람이라서, 둘 다 정답 범위에 들어가면 "트랜스"만 적어도 맞게 해요
+  const TG = ["sihyeon-trans-f", "sihyeon-trans-m"].map((id) => App.byId[id]).filter(Boolean);
+  const TG_ALIAS = "트랜스";
+  const groupAlias = (cs) => (TG.length === 2 && TG.every((x) => cs.includes(x)) ? [TG_ALIAS] : []);
+  const whoAcc = (c, pred) => { const cs = uniq([c].concat(CHARS.filter(pred))); return uniq(cs.flatMap(charAcc).concat(groupAlias(cs))); };
 
   // ───────── 주관식 채점 ─────────
   const nz = (s) => String(s).toLowerCase().replace(/[\s.,!?\-·:()（）\[\]~'"“”‘’\/]/g, "");
@@ -161,7 +167,11 @@
     const split = (re) => String(input || "").split(re).map((t) => t.trim()).filter(Boolean);
     const evalTokens = (tokens) => {
       const hit = new Set(), bad = [];
-      tokens.forEach((t) => { const k = nz(t); const m = q.members.find((c) => keys(c).includes(k)); if (m) hit.add(m); else if (!bad.includes(t)) bad.push(t); });
+      tokens.forEach((t) => {
+        const k = nz(t);
+        const ms = k === nz(TG_ALIAS) ? q.members.filter((c) => TG.includes(c)) : [q.members.find((c) => keys(c).includes(k))].filter(Boolean);
+        if (ms.length) ms.forEach((m) => hit.add(m)); else if (!bad.includes(t)) bad.push(t);
+      });
       return { hit, bad };
     };
     let best = evalTokens(split(/[,，、\n\/·;]+/));
@@ -262,7 +272,7 @@
     const a = pick(L), ps = lovers().get(a), c = pick(ps);
     const w = otherChars(c, NUMN(d), (x) => x !== a && !ps.includes(x));
     return build(esc(nm(a)) + "의 " + (ps.length > 1 ? "애인들 중 한 명은?" : "애인은?"), C(c), w.map(C), {
-      subj: a, accept: uniq(ps.flatMap(charAcc)), media: { kind: "img", c: a, small: true },
+      subj: a, accept: uniq(ps.flatMap(charAcc).concat(groupAlias(ps))), media: { kind: "img", c: a, small: true },
       explain: "<b class='v'>" + ps.map((x) => esc(nm(x))).join(", ") + "</b>" });
   });
 
@@ -283,10 +293,10 @@
 
   // ── 중 ──
   const swatchQ = (key, label) => (d) => {
-    const c = pick(CHARS.filter((x) => hexOf(x, key))); if (!c) return null;
-    const h = hexOf(c, key);
-    const w = otherChars(c, NUMN(d), (x) => hexOf(x, key) && hexOf(x, key) !== h);
-    return build("이 색깔은 누구의 " + label + "일까요?", C(c), w.map(C), { subj: c, accept: whoAcc(c, (x) => hexOf(x, key) === h), media: { kind: "swatch", hex: h }, explain: "<b class='v'>" + esc(nm(c)) + "</b>의 " + label + " · " + h });
+    const c = pick(CHARS.filter((x) => hexesOf(x, key).length)); if (!c) return null;
+    const hs = hexesOf(c, key), h = pick(hs), part = hs.length > 1;
+    const w = otherChars(c, NUMN(d), (x) => hexesOf(x, key).length && !hexesOf(x, key).includes(h));
+    return build("이 색깔은 누구의 " + (part ? "<b>" + label + " 중 일부</b>" : label) + "일까요?", C(c), w.map(C), { subj: c, accept: whoAcc(c, (x) => hexesOf(x, key).includes(h)), media: { kind: "swatch", hex: h }, explain: "<b class='v'>" + esc(nm(c)) + "</b>의 " + label + " · " + (part ? hs.join(" / ") : h) });
   };
   T("hairSwatch", 2, "머리색", swatchQ("머리색", "머리색"));
   T("eyeSwatch", 2, "눈 색", swatchQ("눈 색", "눈 색"));
@@ -363,16 +373,20 @@
         const t = App.byId[w] || CHARS.find((x) => x.name === w || x.label === w);
         if (!t || t === a || t.extra || !CHARS.includes(t)) return;
         const rel = String(r.rel || "").trim();
-        if (!right) EDGES.push({ from: a, to: t, rel });   // 이 캐릭터 → 상대
-        if (!left) EDGES.push({ from: t, to: a, rel });    // 상대 → 이 캐릭터
+        const col = String(r.color || "").trim();
+        if (!right) EDGES.push({ from: a, to: t, rel, col });   // 이 캐릭터 → 상대
+        if (!left) EDGES.push({ from: t, to: a, rel, col });    // 상대 → 이 캐릭터
       });
     }));
     return EDGES;
   }
   const relQ = (kind, level) => (d) => {
-    const R = REL[kind], E = edges().filter((e) => R.set.includes(e.rel));
+    const R = REL[kind];
+    // 트랜스(M)은 딱히 무서워하는 게 아니라서, "무서워하는 사람" 대신 "파란색 관계"인 사람으로 물어봐요
+    const isN = (x) => kind === "fear" && x.id === "sihyeon-trans-m";
+    const E = edges().filter((e) => (isN(e.from) ? e.col === "파랑" : R.set.includes(e.rel)));
     if (!E.length) return null;
-    const a = pick(E).from, tgt = uniq(E.filter((e) => e.from === a).map((e) => e.to));
+    const a = pick(E).from, neutral = isN(a), tgt = uniq(E.filter((e) => e.from === a).map((e) => e.to));
     const c = pick(tgt);
     const linked = new Set(edges().filter((e) => e.from === a).map((e) => e.to));
     const ok = (x) => x !== a && !tgt.includes(x);
@@ -380,9 +394,9 @@
     if (d >= 2) pool = pool.filter((x) => linked.has(x)).concat(pool.filter((x) => !linked.has(x)));
     const w = pool.slice(0, NUMN(d));
     const rels = uniq(E.filter((e) => e.from === a && e.to === c).map((e) => e.rel)).join(", ");
-    return build(esc(nm(a)) + ga(a) + " <b>" + R.who + "</b> " + (tgt.length > 1 ? (R.noun || "사람") + "들 중 한 명은?" : (R.noun || "사람") + "은?"), C(c), w.map(C), {
-      subj: a, accept: uniq(tgt.flatMap(charAcc)), media: { kind: "img", c: a, small: true },
-      explain: "<b class='v'>" + tgt.map((x) => esc(nm(x))).join(", ") + "</b> (" + esc(rels) + ")",
+    return build(esc(nm(a)) + ga(a) + " <b>" + (neutral ? "파란색 관계인" : R.who) + "</b> " + (tgt.length > 1 ? (R.noun || "사람") + "들 중 한 명은?" : (R.noun || "사람") + "은?"), C(c), w.map(C), {
+      subj: a, accept: uniq(tgt.flatMap(charAcc).concat(groupAlias(tgt))), media: { kind: "img", c: a, small: true },
+      explain: "<b class='v'>" + tgt.map((x) => esc(nm(x))).join(", ") + "</b> (" + esc(rels || (neutral ? "파란색 관계" : "")) + ")",
     });
   };
   T("relDislike", 2, "관계", relQ("dislike"));
@@ -406,10 +420,10 @@
 
   // ── 상 ──
   const codeQ = (key, label) => (d) => {
-    const c = pick(CHARS.filter((x) => hexOf(x, key))); if (!c) return null;
-    const h = hexOf(c, key);
-    const w = otherChars(c, NUMN(d), (x) => hexOf(x, key) && hexOf(x, key) !== h, true);
-    return build("<b>" + h + "</b> 은(는) 누구의 " + label + " 코드일까요?", C(c), w.map(C), { subj: c, accept: whoAcc(c, (x) => hexOf(x, key) === h), media: { kind: "code", text: h, hex: h }, explain: "<b class='v'>" + esc(nm(c)) + "</b>의 " + label + " 코드예요." });
+    const c = pick(CHARS.filter((x) => hexesOf(x, key).length)); if (!c) return null;
+    const hs = hexesOf(c, key), h = pick(hs), part = hs.length > 1;
+    const w = otherChars(c, NUMN(d), (x) => hexesOf(x, key).length && !hexesOf(x, key).includes(h), true);
+    return build("<b>" + h + "</b> 은(는) 누구의 " + (part ? "<b>" + label + " 코드 중 일부</b>" : label + " 코드") + "일까요?", C(c), w.map(C), { subj: c, accept: whoAcc(c, (x) => hexesOf(x, key).includes(h)), media: { kind: "code", text: h, hex: h }, explain: "<b class='v'>" + esc(nm(c)) + "</b>의 " + label + " 코드" + (part ? " (" + hs.join(" / ") + ")" : "") + "예요." });
   };
   T("hairCode", 3, "머리색 코드", codeQ("머리색", "머리색"));
   T("eyeCode", 3, "눈 색 코드", codeQ("눈 색", "눈 색"));

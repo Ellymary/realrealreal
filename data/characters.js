@@ -211,7 +211,7 @@ window.CHARACTERS = [
   },
   {
     id: "yena-bottle",
-    name: "금사해",
+    name: "금 사해",
     owner: "예나",
     guild: "초원",
     image: "images/characters/1243.jpg",
@@ -1017,7 +1017,7 @@ A등급 헌터: 길거리 까마귀 소환 및 완전 조종(명령어 입력, �
   },
   {
     id: "rimina",
-    name: "리민아",
+    name: "리 민아",
     owner: "시현",
     guild: "제우스 밤의 울음",
     image: "images/characters/32.png",
