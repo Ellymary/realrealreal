@@ -1186,4 +1186,12 @@ window.GALLERY = [
     characters: ["sihyeon-lanhwa","sihyeon-uro"],
     tags: [],
   },
+  {
+    file: "images/gallery/1796297093320.webp",
+    title: "1796297093320",
+    artist: "시현",
+    date: "2026-12-19",
+    characters: ["sihyeon-uro"],
+    tags: [],
+  },
 ];
