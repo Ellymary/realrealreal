@@ -1170,4 +1170,20 @@ window.GALLERY = [
     characters: ["sieun-vanilla","yeonwoo-muk"],
     tags: [],
   },
+  {
+    file: "images/gallery/1797179460104.webp",
+    title: "1797179460104",
+    artist: "시현",
+    date: "2026-12-19",
+    characters: ["sihyeon-lanhwa","sihyeon-uro"],
+    tags: [],
+  },
+  {
+    file: "images/gallery/1797184979697.webp",
+    title: "1797184979697",
+    artist: "시현",
+    date: "2026-12-19",
+    characters: ["sihyeon-lanhwa","sihyeon-uro"],
+    tags: [],
+  },
 ];
